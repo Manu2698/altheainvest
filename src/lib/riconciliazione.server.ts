@@ -4,7 +4,7 @@ import { contabilizzaEsecuzioni, verificaEseguito, type Fill } from "./esecuzion
 import type { Json } from "@/integrations/supabase/types";
 
 const db = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
-const json = (v: unknown): Json => JSON.parse(JSON.stringify(v));
+const json = (v: unknown): NonNullable<Json> => JSON.parse(JSON.stringify(v));
 const numero = (v: unknown) => v == null || v === "" ? NaN : Number(v);
 const terminali = new Set(["filled", "canceled", "expired", "rejected", "replaced"]);
 
