@@ -107,7 +107,8 @@ export function BacktestAutonomo() {
         }
       }
       const prep = preparaAutonomo(p, elaborati(dati)); setCopertura(prep.copertura);
-      setStato(stop.current ? 'Scansione interrotta: copertura parziale, riprendibile.' : `Acquisizione completata per questa sessione: ${Object.keys(prep.serie).length} strumenti utilizzabili.`);
+      const restanti = assets.filter(s => (!scelti.length || scelti.includes(s.ticker)) && !dati.serie[s.ticker] && !dati.errori[s.ticker]).length;
+      setStato(stop.current ? `Stato: IN PAUSA (interrotta) · ${restanti} strumenti in coda, riprendibile.` : restanti ? `Stato: RIPRENDIBILE · ${restanti} strumenti ancora in coda; ${Object.keys(prep.serie).length} utilizzabili.` : `Stato: COMPLETO · coda vuota; ${Object.keys(prep.serie).length} strumenti utilizzabili, ${Object.keys(dati.errori).length} esclusi con motivo.`);
     } catch (e) { setStato('INCOMPLETE'); setErrore(e instanceof Error ? e.message : 'Acquisizione interrotta.'); }
     finally { setD(dati); setBusy(false); }
   }
