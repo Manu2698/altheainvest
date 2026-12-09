@@ -7,6 +7,16 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Workers Builds runs "wrangler preview" for pull requests. Nitro generates the
+  // Wrangler config used by that command, so define the required empty Preview
+  // block through Nitro rather than editing generated .output files.
+  nitro: {
+    cloudflare: {
+      wrangler: {
+        previews: {},
+      },
+    },
+  } as unknown as true,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
